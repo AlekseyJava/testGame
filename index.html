@@ -8,173 +8,63 @@
     <style>
         body {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            background: linear-gradient(135deg, #1a1f2d 0%, #131722 100%);
+            background: #1e1e1e;
             color: white;
             text-align: center;
             padding: 20px;
             margin: 0;
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
         }
         .container {
             max-width: 500px;
-            width: 100%;
             margin: 0 auto;
-            background: rgba(30, 30, 30, 0.9);
-            border-radius: 16px;
-            padding: 25px;
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
-            border: 1px solid rgba(255, 255, 255, 0.1);
         }
         h2 {
             margin: 20px 0;
-            color: #6ab5ff;
-            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
         }
         button {
-            padding: 14px 28px;
+            padding: 12px 24px;
             font-size: 18px;
-            margin: 15px;
+            margin: 10px;
             border: none;
-            border-radius: 12px;
-            background: linear-gradient(to right, #3399ff, #6ab5ff);
+            border-radius: 8px;
+            background: #3399ff;
             color: white;
             cursor: pointer;
-            transition: all 0.3s ease;
-            box-shadow: 0 4px 12px rgba(51, 153, 255, 0.3);
-        }
-        button:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 6px 16px rgba(51, 153, 255, 0.4);
-        }
-        button:active {
-            transform: translateY(0);
         }
         button:disabled {
             background: #555;
-            transform: none;
-            box-shadow: none;
             cursor: not-allowed;
         }
         input {
-            padding: 14px;
+            padding: 12px;
             font-size: 18px;
-            margin: 15px;
-            border: 2px solid #444;
-            border-radius: 10px;
-            width: 100px;
+            margin: 10px;
+            border: none;
+            border-radius: 8px;
+            width: 80px;
             text-align: center;
-            background: #222;
-            color: white;
-            transition: all 0.3s ease;
-        }
-        input:focus {
-            outline: none;
-            border-color: #3399ff;
-            box-shadow: 0 0 0 3px rgba(51, 153, 255, 0.2);
         }
         #user-info {
-            margin: 25px 0;
+            margin: 20px 0;
             display: flex;
             align-items: center;
             justify-content: center;
             gap: 15px;
-            padding: 15px;
-            background: rgba(255, 255, 255, 0.05);
-            border-radius: 12px;
         }
         #user-avatar {
-            width: 60px;
-            height: 60px;
+            width: 50px;
+            height: 50px;
             border-radius: 50%;
             background: #333;
-            border: 3px solid #3399ff;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 24px;
-            font-weight: bold;
         }
         #auth-screen p {
             margin: 20px 0;
-            color: #ccc;
         }
         #not-in-telegram {
             padding: 40px 20px;
         }
         .hidden {
             display: none !important;
-        }
-        .fade-in {
-            animation: fadeIn 0.5s ease-in;
-        }
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        .pulse {
-            animation: pulse 0.6s;
-        }
-        @keyframes pulse {
-            0% { transform: scale(1); }
-            50% { transform: scale(1.05); }
-            100% { transform: scale(1); }
-        }
-        .result-screen {
-            padding: 20px;
-        }
-        .win {
-            color: #6eff89;
-        }
-        .lose {
-            color: #ff6e6e;
-        }
-        .attempts-display {
-            font-size: 1.2em;
-            margin: 20px 0;
-            padding: 12px 20px;
-            border-radius: 10px;
-            background: rgba(255, 255, 255, 0.08);
-            display: inline-block;
-        }
-        .message {
-            min-height: 40px;
-            font-weight: bold;
-            margin: 20px 0;
-            padding: 15px;
-            border-radius: 10px;
-            background: rgba(255, 255, 255, 0.08);
-            transition: all 0.3s ease;
-        }
-        .hint {
-            color: #888;
-            font-size: 0.9em;
-            margin-top: 8px;
-        }
-        .telegram-button {
-            display: inline-block;
-            margin-top: 25px;
-            padding: 14px 28px;
-            background: linear-gradient(to right, #3399ff, #6ab5ff);
-            color: white;
-            text-decoration: none;
-            border-radius: 12px;
-            font-weight: bold;
-            transition: all 0.3s ease;
-            box-shadow: 0 4px 12px rgba(51, 153, 255, 0.3);
-        }
-        .telegram-button:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 6px 16px rgba(51, 153, 255, 0.4);
-        }
-        .error-message {
-            color: #ff6e6e;
-            background: rgba(255, 110, 110, 0.1);
-            padding: 15px;
-            border-radius: 10px;
-            margin: 20px 0;
         }
     </style>
 </head>
@@ -184,59 +74,38 @@
         <div id="not-in-telegram" class="hidden">
             <h2>📱 Откройте игру внутри Telegram!</h2>
             <p>Эта игра использует авторизацию через Telegram и работает только в приложении.</p>
-            <a href="https://t.me/ВАШ_БОТ?startapp" class="telegram-button">
+            <a href="https://t.me/ВАШ_БОТ?startapp" style="display: inline-block; margin-top: 20px; padding: 12px 24px; background: #3399ff; color: white; text-decoration: none; border-radius: 8px;">
                 Играть в Telegram
             </a>
         </div>
 
-        <!-- Экран: Ошибка авторизации -->
-        <div id="auth-error" class="hidden">
-            <h2>🔐 Требуется авторизация</h2>
-            <div class="error-message">
-                <p>Для запуска игры необходимо авторизоваться в Telegram.</p>
-                <p>Пожалуйста, откройте игру через приложение Telegram.</p>
-            </div>
-            <a href="https://t.me/ВАШ_БОТ?startapp" class="telegram-button">
-                Авторизоваться в Telegram
-            </a>
-        </div>
-
         <!-- Экран: Авторизация -->
-        <div id="auth-screen" class="hidden">
-            <div id="user-info">
-                <div id="user-avatar"></div>
+        <div id="auth-screen">
+            <div id="user-info" class="hidden">
+                <img id="user-avatar" src="" alt="Аватар">
                 <div>
                     <h3 id="user-name">Загрузка...</h3>
                     <p>Готовы играть?</p>
                 </div>
             </div>
-            <button id="start-btn">🎮 Начать игру</button>
+            <button id="start-btn" disabled>🎮 Начать игру</button>
         </div>
 
         <!-- Экран: Игра -->
         <div id="game-screen" class="hidden">
             <h2>Угадай число от 1 до 10</h2>
-            <div class="attempts-display">
-                Попыток осталось: <span id="attempts">3</span>
-            </div>
+            <p>Попыток осталось: <span id="attempts">3</span></p>
             <input type="number" id="guess-input" min="1" max="10" placeholder="?" autofocus>
-            <p class="hint">Введите число от 1 до 10</p>
             <button id="submit-btn">Отправить</button>
-            <p id="message" class="message"></p>
-        </div>
-
-        <!-- Экран: Результат -->
-        <div id="result-screen" class="hidden result-screen">
-            <h2 id="result-title">Результат</h2>
-            <p id="result-message"></p>
-            <button id="play-again-btn">Играть снова</button>
+            <p id="message"></p>
         </div>
     </div>
 
     <script>
-        // Проверка: запущено ли в Telegram Web App
+        // Проверка: запущено ли в Telegram Web App и есть ли данные пользователя
         if (!window.Telegram?.WebApp) {
             document.getElementById('not-in-telegram').classList.remove('hidden');
+            document.getElementById('auth-screen').classList.add('hidden');
             throw new Error("Not in Telegram WebApp");
         }
 
@@ -245,62 +114,48 @@
         tg.ready(); // говорим Telegram, что приложение готово
 
         let user = tg.initDataUnsafe?.user;
-        
-        // Элементы интерфейса
+
+        // 🔥 Ключевая проверка: если WebApp есть, но пользователя НЕТ — показываем экран ошибки
+        if (!user) {
+            document.getElementById('not-in-telegram').classList.remove('hidden');
+            document.getElementById('auth-screen').classList.add('hidden');
+            throw new Error("User data not available. Open the game from Telegram.");
+        }
+
+        let secretNumber = Math.floor(Math.random() * 10) + 1;
+        let attemptsLeft = 3;
+
         const notInTelegram = document.getElementById('not-in-telegram');
-        const authError = document.getElementById('auth-error');
         const authScreen = document.getElementById('auth-screen');
         const gameScreen = document.getElementById('game-screen');
-        const resultScreen = document.getElementById('result-screen');
         const startBtn = document.getElementById('start-btn');
         const guessInput = document.getElementById('guess-input');
         const submitBtn = document.getElementById('submit-btn');
-        const playAgainBtn = document.getElementById('play-again-btn');
         const attemptsDisplay = document.getElementById('attempts');
         const messageDisplay = document.getElementById('message');
         const userInfo = document.getElementById('user-info');
         const userName = document.getElementById('user-name');
         const userAvatar = document.getElementById('user-avatar');
-        const resultTitle = document.getElementById('result-title');
-        const resultMessage = document.getElementById('result-message');
 
-        // Проверка авторизации пользователя
-        if (!user) {
-            // Пользователь не авторизован
-            authError.classList.remove('hidden');
-        } else {
-            // Пользователь авторизован
-            authScreen.classList.remove('hidden');
-            
-            // Заполняем информацию о пользователе
+        // Если пользователь есть — показываем его данные и активируем кнопку
+        if (user) {
             userName.textContent = user.first_name || "Друг";
             if (user.photo_url) {
-                userAvatar.style.backgroundImage = `url(${user.photo_url})`;
-                userAvatar.style.backgroundSize = 'cover';
+                userAvatar.src = user.photo_url;
             } else {
-                userAvatar.textContent = user.first_name ? user.first_name[0] : 'G';
+                userAvatar.style.background = '#555';
             }
-        }
-
-        // Инициализация игры
-        function initGame() {
-            secretNumber = Math.floor(Math.random() * 10) + 1;
-            attemptsLeft = 3;
-            attemptsDisplay.textContent = attemptsLeft;
-            messageDisplay.textContent = '';
-            messageDisplay.className = 'message';
-            guessInput.value = '';
-            guessInput.disabled = false;
-            submitBtn.disabled = false;
-            console.log("Загаданное число:", secretNumber); // Для отладки
+            userInfo.classList.remove('hidden');
+            startBtn.disabled = false; // ✅ Разблокируем кнопку только для авторизованных
+        } else {
+            userName.textContent = "Гость";
+            startBtn.disabled = true; // ❌ На всякий случай, хотя экран уже скрыт
         }
 
         // Начало игры
         startBtn.addEventListener('click', () => {
             authScreen.classList.add('hidden');
             gameScreen.classList.remove('hidden');
-            gameScreen.classList.add('fade-in');
-            initGame();
             tg.MainButton.setText("Отправить").show();
             tg.MainButton.onClick(checkGuess); // подключаем кнопку Telegram
             guessInput.focus();
@@ -312,32 +167,20 @@
 
             if (isNaN(guess) || guess < 1 || guess > 10) {
                 messageDisplay.textContent = "Введите число от 1 до 10!";
-                messageDisplay.classList.add('pulse');
-                setTimeout(() => messageDisplay.classList.remove('pulse'), 500);
                 return;
             }
 
             attemptsLeft--;
-            attemptsDisplay.textContent = attemptsLeft;
-            attemptsDisplay.classList.add('pulse');
-            setTimeout(() => attemptsDisplay.classList.remove('pulse'), 500);
 
             if (guess === secretNumber) {
-                // Победа
                 messageDisplay.textContent = `🎉 Поздравляем, ${user?.first_name || "игрок"}! Вы угадали!`;
-                messageDisplay.className = 'message win';
                 endGame(true);
             } else if (attemptsLeft === 0) {
-                // Поражение
                 messageDisplay.textContent = `😞 Попытки закончились. Загаданное число: ${secretNumber}`;
-                messageDisplay.className = 'message lose';
                 endGame(false);
             } else {
-                // Подсказка
-                messageDisplay.textContent = guess < secretNumber ? "Больше! ↖" : "Меньше! ↘";
-                messageDisplay.className = 'message';
-                messageDisplay.classList.add('pulse');
-                setTimeout(() => messageDisplay.classList.remove('pulse'), 500);
+                messageDisplay.textContent = guess < secretNumber ? "Больше!" : "Меньше!";
+                attemptsDisplay.textContent = attemptsLeft;
             }
 
             guessInput.value = '';
@@ -354,46 +197,23 @@
             guessInput.disabled = true;
             tg.MainButton.hide();
 
-            // Показываем экран результата через небольшую задержку
+            // Отправляем данные боту
+            const resultData = {
+                user_id: user?.id || null,
+                username: user?.username || null,
+                first_name: user?.first_name || null,
+                result: isWin ? 'win' : 'lose',
+                attempts_used: 3 - attemptsLeft,
+                secret_number: secretNumber
+            };
+
+            tg.sendData(JSON.stringify(resultData));
+
+            // Через 3 секунды закрываем
             setTimeout(() => {
-                gameScreen.classList.add('hidden');
-                resultScreen.classList.remove('hidden');
-                resultScreen.classList.add('fade-in');
-                
-                if (isWin) {
-                    resultTitle.textContent = "🎉 Победа!";
-                    resultTitle.className = "win";
-                    resultMessage.textContent = `Вы угадали число ${secretNumber} с ${3 - attemptsLeft} попытки!`;
-                } else {
-                    resultTitle.textContent = "😞 Не угадали";
-                    resultTitle.className = "lose";
-                    resultMessage.textContent = `Загаданное число было: ${secretNumber}. Попробуйте еще раз!`;
-                }
-
-                // Отправляем данные боту
-                const resultData = {
-                    user_id: user?.id || null,
-                    username: user?.username || null,
-                    first_name: user?.first_name || null,
-                    result: isWin ? 'win' : 'lose',
-                    attempts_used: 3 - attemptsLeft,
-                    secret_number: secretNumber
-                };
-
-                tg.sendData(JSON.stringify(resultData));
-            }, 1500);
+                tg.close();
+            }, 3000);
         }
-
-        // Кнопка "Играть снова"
-        playAgainBtn.addEventListener('click', () => {
-            resultScreen.classList.add('hidden');
-            gameScreen.classList.remove('hidden');
-            gameScreen.classList.add('fade-in');
-            initGame();
-            tg.MainButton.setText("Отправить").show();
-            tg.MainButton.onClick(checkGuess);
-            guessInput.focus();
-        });
     </script>
 </body>
 </html>

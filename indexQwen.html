@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Угадай число — Telegram Game</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background: #1e1e1e;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin: 0;
+        }
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        h2 {
+            margin: 20px 0;
+        }
+        button {
+            padding: 12px 24px;
+            font-size: 18px;
+            margin: 10px;
+            border: none;
+            border-radius: 8px;
+            background: #3399ff;
+            color: white;
+            cursor: pointer;
+        }
+        button:disabled {
+            background: #555;
+            cursor: not-allowed;
+        }
+        input {
+            padding: 12px;
+            font-size: 18px;
+            margin: 10px;
+            border: none;
+            border-radius: 8px;
+            width: 80px;
+            text-align: center;
+        }
+        #user-info {
+            margin: 20px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+        #user-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: #333;
+        }
+        #auth-screen p {
+            margin: 20px 0;
+        }
+        #not-in-telegram {
+            padding: 40px 20px;
+        }
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Экран: Не в Telegram -->
+        <div id="not-in-telegram" class="hidden">
+            <h2>📱 Откройте игру внутри Telegram!</h2>
+            <p>Эта игра использует авторизацию через Telegram и работает только в приложении.</p>
+            <a href="https://t.me/ВАШ_БОТ?startapp" style="display: inline-block; margin-top: 20px; padding: 12px 24px; background: #3399ff; color: white; text-decoration: none; border-radius: 8px;">
+                Играть в Telegram
+            </a>
+        </div>
+
+        <!-- Экран: Авторизация -->
+        <div id="auth-screen">
+            <div id="user-info" class="hidden">
+                <img id="user-avatar" src="" alt="Аватар">
+                <div>
+                    <h3 id="user-name">Загрузка...</h3>
+                    <p>Готовы играть?</p>
+                </div>
+            </div>
+            <button id="start-btn" disabled>🎮 Начать игру</button>
+        </div>
+
+        <!-- Экран: Игра -->
+        <div id="game-screen" class="hidden">
+            <h2>Угадай число от 1 до 10</h2>
+            <p>Попыток осталось: <span id="attempts">3</span></p>
+            <input type="number" id="guess-input" min="1" max="10" placeholder="?" autofocus>
+            <button id="submit-btn">Отправить</button>
+            <p id="message"></p>
+        </div>
+    </div>
+
+    <script>
+        // Проверка: запущено ли в Telegram Web App и есть ли данные пользователя
+        if (!window.Telegram?.WebApp) {
+            document.getElementById('not-in-telegram').classList.remove('hidden');
+            document.getElementById('auth-screen').classList.add('hidden');
+            throw new Error("Not in Telegram WebApp");
+        }
+
+        const tg = window.Telegram.WebApp;
+        tg.expand();
+        tg.ready(); // говорим Telegram, что приложение готово
+
+        let user = tg.initDataUnsafe?.user;
+
+        // 🔥 Ключевая проверка: если WebApp есть, но пользователя НЕТ — показываем экран ошибки
+        if (!user) {
+            document.getElementById('not-in-telegram').classList.remove('hidden');
+            document.getElementById('auth-screen').classList.add('hidden');
+            throw new Error("User data not available. Open the game from Telegram.");
+        }
+
+        let secretNumber = Math.floor(Math.random() * 10) + 1;
+        let attemptsLeft = 3;
+
+        const notInTelegram = document.getElementById('not-in-telegram');
+        const authScreen = document.getElementById('auth-screen');
+        const gameScreen = document.getElementById('game-screen');
+        const startBtn = document.getElementById('start-btn');
+        const guessInput = document.getElementById('guess-input');
+        const submitBtn = document.getElementById('submit-btn');
+        const attemptsDisplay = document.getElementById('attempts');
+        const messageDisplay = document.getElementById('message');
+        const userInfo = document.getElementById('user-info');
+        const userName = document.getElementById('user-name');
+        const userAvatar = document.getElementById('user-avatar');
+
+        // Если пользователь есть — показываем его данные и активируем кнопку
+        if (user) {
+            userName.textContent = user.first_name || "Друг";
+            if (user.photo_url) {
+                userAvatar.src = user.photo_url;
+            } else {
+                userAvatar.style.background = '#555';
+            }
+            userInfo.classList.remove('hidden');
+            startBtn.disabled = false; // ✅ Разблокируем кнопку только для авторизованных
+        } else {
+            userName.textContent = "Гость";
+            startBtn.disabled = true; // ❌ На всякий случай, хотя экран уже скрыт
+        }
+
+        // Начало игры
+        startBtn.addEventListener('click', () => {
+            authScreen.classList.add('hidden');
+            gameScreen.classList.remove('hidden');
+            tg.MainButton.setText("Отправить").show();
+            tg.MainButton.onClick(checkGuess); // подключаем кнопку Telegram
+            guessInput.focus();
+        });
+
+        // Обработка ввода
+        function checkGuess() {
+            const guess = parseInt(guessInput.value);
+
+            if (isNaN(guess) || guess < 1 || guess > 10) {
+                messageDisplay.textContent = "Введите число от 1 до 10!";
+                return;
+            }
+
+            attemptsLeft--;
+
+            if (guess === secretNumber) {
+                messageDisplay.textContent = `🎉 Поздравляем, ${user?.first_name || "игрок"}! Вы угадали!`;
+                endGame(true);
+            } else if (attemptsLeft === 0) {
+                messageDisplay.textContent = `😞 Попытки закончились. Загаданное число: ${secretNumber}`;
+                endGame(false);
+            } else {
+                messageDisplay.textContent = guess < secretNumber ? "Больше!" : "Меньше!";
+                attemptsDisplay.textContent = attemptsLeft;
+            }
+
+            guessInput.value = '';
+            guessInput.focus();
+        }
+
+        submitBtn.addEventListener('click', checkGuess);
+        guessInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') checkGuess();
+        });
+
+        function endGame(isWin) {
+            submitBtn.disabled = true;
+            guessInput.disabled = true;
+            tg.MainButton.hide();
+
+            // Отправляем данные боту
+            const resultData = {
+                user_id: user?.id || null,
+                username: user?.username || null,
+                first_name: user?.first_name || null,
+                result: isWin ? 'win' : 'lose',
+                attempts_used: 3 - attemptsLeft,
+                secret_number: secretNumber
+            };
+
+            tg.sendData(JSON.stringify(resultData));
+
+            // Через 3 секунды закрываем
+            setTimeout(() => {
+                tg.close();
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
